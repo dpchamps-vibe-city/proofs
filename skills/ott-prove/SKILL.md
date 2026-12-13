@@ -18,6 +18,8 @@ Each target is a directory `targets/<family>/<id>/`:
 | `Support/*.lean` | Trusted definitions and proved lemmas (symlinks into `<family>/shared/Support/`) | never |
 | `Submission.lean` | Your proof of exactly the Challenge statement | yes |
 | `Submission/**/*.lean` | Your helper modules, imported as `Submission.<Name>` | yes |
+| `README.md` | Result, proof guide, scope and verification | yes |
+| `notes/` | Supporting research, experiments and detailed arguments as needed | yes |
 
 An open problem has one workspace per direction, for example `bomega_fpc_exists` and `bomega_fpc_not_exists`. Proving either one settles it. `targets/<family>/CATALOGUE.md` gives each problem's source, what is known, and the references.
 
@@ -27,7 +29,7 @@ When workspaces share proof helpers, maintain the canonical modules under `targe
 
 ## Each round
 
-1. **Read the notes** in `targets/<family>/notes/<problem>.md`, where `<problem>` is the shared stem (`bomega`). Create the file from the template below on the first round. It's the only memory that survives between rounds and sessions.
+1. **Read the workspace's `README.md` and `notes/`** if present. For ongoing work, use `targets/<family>/<id>/notes/research.md` with the template below. Consult legacy family-level notes for earlier work, but keep new material inside the proof workspace.
 2. **Read the statement and its context:** `Challenge.lean`, every `Support/` file it imports, and your existing `Submission/` helpers. The trusted lemmas are already proved, so use them.
 3. **Pick the next step:** the most promising open lead in the notes. Never repeat a recorded dead end without a new reason.
 4. **Work** (see Methods). Compile often with `bash targets/lean.sh targets/<family>/<id> [FILE]`. It builds the workspace's imports and checks `FILE` (default `Submission.lean`) in seconds.
@@ -38,7 +40,7 @@ Never end a round with a partial proof offered as "best effort". If the round en
 ## Methods
 
 - **Parallelize independent tests when requested.** If the operator opts into subagents, read [`references/fanout.md`](references/fanout.md) for the dispatch limits, model, isolation, and first-round briefs. Keep proof integration, working notes, and the judge with the parent.
-- **Decide the direction from evidence.** Before investing in a proof of an open problem, gather computational evidence: enumerate small terms, normalize them, search for witnesses, test candidate invariants. Keep scripts in `targets/<family>/notes/scratch/` (any language), and record in the notes what was searched, the bounds and the result. A search that finds nothing up to size n doesn't prove absence.
+- **Decide the direction from evidence.** Before investing in a proof of an open problem, gather computational evidence: enumerate small terms, normalize them, search for witnesses, test candidate invariants. Use the session scratchpad for disposable scripts and `targets/<family>/<id>/notes/experiments/` for reusable ones, and record in the notes what was searched, the bounds and the result. A search that finds nothing up to size n doesn't prove absence.
 - **Search the literature** with TheoremSearch (`mcp__theoremsearch__theorem_search`; use `formality: "both"`, and `tags` such as `cs.LO`) and with the catalogue's sources, looking for partial results, invariants and techniques. Cite what you use.
 - **Build lemmas, not one big proof.** Put reusable results in `Submission/<Topic>.lean`, keep each compiled and free of `sorry`, and list them in the notes; they carry over between rounds. A conjectured lemma may carry `sorry` while you work on it, but the judge rejects any proof that depends on one.
 - **Calibrate.** A family may include known results, such as `bomega_no_reducing_fpc`. A technique that proves them is a candidate for the open targets. Failing to prove them points at a gap in the tools or the definitions.
@@ -49,13 +51,13 @@ Never end a round with a partial proof offered as "best effort". If the round en
 Solving an open problem is an extraordinary claim. Before reporting it:
 
 1. Reread the trusted definitions and check that the proof doesn't exploit a mistake in them, such as a vacuous hypothesis or a relation that's too coarse. Write the conclusion in the notes.
-2. Write the argument informally in the notes, in a form a referee could follow.
+2. Write or update the proof workspace's `README.md`. Lead with the result and Lean statement, explain the definitions and proof with links to the relevant modules, distinguish citations from mechanized claims, and include the pinned verification command and verdict. Follow the [proper storage](../../targets/open-type-theory/tronci_storage_implies_adequacy/README.md) and [Krivine storage](../../targets/open-type-theory/tronci_krivine_storage_implies_adequacy/README.md) examples. Link longer supporting material under the workspace's `notes/`.
 3. Report the target, the judge's verdict, the informal argument and any remaining doubt.
 
 ## Notes template
 
 ```markdown
-# <problem> — working notes
+# <id> — working notes
 Status: open | evidence for <direction> | solved (<target>, judge ACCEPTED <date>)
 
 ## Current plan

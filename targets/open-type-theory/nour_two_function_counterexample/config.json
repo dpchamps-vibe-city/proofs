@@ -1,0 +1,1 @@
+{"theorem_names": ["nour_explicit_pair", "nour_two_function_counterexample"], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}

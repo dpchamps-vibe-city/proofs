@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync the Tronci workspaces' physical Lean sources from the shared proof library.
+# Sync the Tronci and Statman–Barendregt workspaces from the shared proof library.
 set -euo pipefail
 shopt -s dotglob globstar nullglob
 
@@ -10,6 +10,14 @@ workspaces=(
   tronci_adequacy_implies_storage
   tronci_nonadequate_numeral_system
   tronci_krivine_storage_implies_adequacy
+  sb_storage_equivalences
+  sb_quotation_implies_separable
+  sb_separable_implies_delta
+  sb_delta_implies_separable
+  sb_separable_implies_adequate
+  sb_adequate_implies_separable
+  sb_delta_implies_storage
+  sb_delta_without_storage
 )
 
 case "$#:${1:-}" in
@@ -55,6 +63,10 @@ sync_workspace() {
   if [[ -L $dest || ( -e $dest && ! -d $dest ) ]]; then
     mismatch "$name" 'Submission must be a physical directory'
     return
+  fi
+  # A starter with no Submission.* imports has no tracked Submission/ directory.
+  if [[ ! -d $dest && ${#needed[@]} == 0 ]]; then
+    return 0
   fi
   if [[ $mode == sync ]]; then
     mkdir -p -- "$dest"

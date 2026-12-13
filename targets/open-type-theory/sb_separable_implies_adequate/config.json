@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["sb_separable_implies_adequate"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -22,7 +22,7 @@ That prints the digest of the trusted inputs and a ready-to-paste line:
 /task --verify "bash targets/judge.sh --any --expect <digest> targets/open-type-theory/bomega_fpc_exists targets/open-type-theory/bomega_fpc_not_exists" Follow skills/ott-prove/SKILL.md on targets/open-type-theory/bomega_fpc_exists targets/open-type-theory/bomega_fpc_not_exists
 ```
 
-`--any` passes when either direction is proved. `--expect` makes verification fail if anyone edits `Challenge.lean`, `config.json` or `Support/`. The agent's memory between rounds and sessions is `open-type-theory/notes/<problem>.md`. Accepted proofs stay in each workspace's `Submission.lean` and `Submission/`.
+`--any` passes when either direction is proved. `--expect` makes verification fail if anyone edits `Challenge.lean`, `config.json` or `Support/`. Document each accepted proof in its workspace's `README.md`, alongside `Submission.lean` and `Submission/`. Keep supporting research under that workspace's `notes/`. See the [proper storage](open-type-theory/tronci_storage_implies_adequacy/README.md) and [Krivine storage](open-type-theory/tronci_krivine_storage_implies_adequacy/README.md) examples.
 
 For an opt-in parallel proving run, append `Use the ott-prove subagent playbook with up to four DeepSeek children.` to the generated `/task` line. The [playbook](../skills/ott-prove/references/fanout.md) pins the child model and splits the first wave into literature, witness search, invariant testing, and a Lean calibration lemma. It does not change the verifier.
 
@@ -48,7 +48,8 @@ Both need the runner's prepared Mathlib cache and Docker image (`python3 runner/
 open-type-theory.json            manifest (keeps the targets runnable by runner/run.py too)
 open-type-theory/
   CATALOGUE.md                   problems, sources, status with evidence
-  notes/<problem>.md             ott-prove working notes
+  <id>/README.md                 theorem, proof guide, scope and verification
+  <id>/notes/                    optional supporting research and experiments
   shared/Support/BOmega.lean     trusted definitions and proved sanity lemmas
   bomega_no_reducing_fpc/        known result (Statman 1993), calibration
   bomega_fpc_exists/             OPEN, positive direction

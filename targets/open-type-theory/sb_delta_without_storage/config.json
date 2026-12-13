@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["sb_delta_without_storage"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

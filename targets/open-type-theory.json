@@ -1,6 +1,6 @@
 {
   "benchmark": "open-type-theory",
-  "revision": "2026-12-13.3",
+  "revision": "2026-12-13.5",
   "track": "open-problems",
   "workspace_dir": "open-type-theory",
   "problems": [
@@ -16,6 +16,16 @@
     "tronci_storage_iff_quotation",
     "tronci_krivine_of_proper",
     "tronci_krivine_storage_implies_adequacy",
-    "tronci_krivine_counterexample"
+    "tronci_krivine_counterexample",
+    "nour_bohm_separation",
+    "nour_two_function_counterexample",
+    "sb_storage_equivalences",
+    "sb_quotation_implies_separable",
+    "sb_separable_implies_delta",
+    "sb_delta_implies_separable",
+    "sb_separable_implies_adequate",
+    "sb_adequate_implies_separable",
+    "sb_delta_implies_storage",
+    "sb_delta_without_storage"
   ]
 }
