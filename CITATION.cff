@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use the Lean formalizations in research or a publication, please cite Dave Campion and identify the proof and Git commit used."
+title: "Proof harness: Open type theory Lean formalizations"
+type: software
+authors:
+  - family-names: Campion
+    given-names: Dave
+license: MIT
+abstract: "Lean proofs and supporting formalizations in targets/open-type-theory. This citation record covers those formalizations, not the benchmark runner or external benchmarks."

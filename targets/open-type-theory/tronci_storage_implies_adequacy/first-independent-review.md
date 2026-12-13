@@ -76,7 +76,7 @@ A judge that accepts everything proves nothing, so I ran three altered copies th
 - The shared file was last modified at 14:47:25. The earliest proof file is from 15:12:19 and the last from 20:44:42. `judge.sh` dates from 14:06:44.
 - The judge copies `Support/` over the submission's files, so a submission cannot shadow the trusted module.
 
-The digest in the table above should be compared with the one used in the pinned `--expect` run. I could not see that command.
+The digest in the table above covers this workspace alone. The pinned command covers this workspace and `tronci_counterexample` together; see the addendum, where that digest is checked and matches.
 
 ## Attack 5: does the Lean statement say what the paper says?
 
@@ -147,6 +147,17 @@ I found no gap. This is a reading of the argument and of statements, not a line-
 2. Ask a λ-calculus specialist, ideally one familiar with storage operators, to confirm that the definitions in `Support/Tronci.lean` are the intended ones and that the conjecture is correctly attributed and stated.
 3. Archive the sources together with the hashes, toolchain, Mathlib revision and image id listed above.
 4. Optionally re-check the export with a third independent checker.
+
+## Addendum (2026-12-12, 21:30 local)
+
+Two things changed or became known after the review above was written at 21:12. The original text is otherwise left as it was.
+
+- **Pinned digest confirmed.** The pinned attack command is recorded in `CATALOGUE.md`. It runs `judge.sh --any --expect 158f44b6b8f95b283229b543a2446831292cd4bf33dc4af8d5e2c8a5167e2566` over `tronci_storage_implies_adequacy` and `tronci_counterexample` together. I recomputed the digest for that pair and it matches, so the trusted inputs of both workspaces are unchanged since the pin.
+- **The calibration target now has a proof.** Between 21:23 and 21:28 a proof of `tronci_adequacy_implies_storage` (Nour's Theorem 8) appeared in its workspace, and the live judge accepted it at 21:28:05. I did not write it. I judged a clean copy of the sources (SHA-256 prefix `bf3dc140d5a1f871`) and got ACCEPTED, with only the three standard axioms. It includes `Tronci.church_hasStorageOperator : HasStorageOperator church` and `Tronci.storage_nonvacuous`, which I audited separately with `#print axioms`.
+
+This supersedes the "not machine-checked" bullet in Attack 6, the matching line under "What I did not verify", and Recommendation 1. Non-vacuity and the converse are now kernel-checked against the same definitions file, so both directions of the equivalence are.
+
+Files that appeared in this workspace after 21:12 (`README.md`, `second-independent-review.md`, `ClosedOnly.lean`, `notes/`) are not mine and are not covered by this review.
 
 ## Appendix A: how to reproduce
 

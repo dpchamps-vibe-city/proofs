@@ -5,6 +5,12 @@ The runner compares two Pi profiles on PutnamBench, LeanEval, and custom Lean be
 - **`bash-only`:** just Bash with the benchmark instructions.
 - **`theoremsearch`:** the normal Pi system prompt and coding tools (`read`, `edit`, `write`, `grep`, `find`, `ls`, `bash`), plus the project's TheoremSearch MCP. This comparison measures the full tool setup, not just adding one search tool.
 
+## License and citation
+
+This repository, including its Lean proofs, is licensed under the [MIT License](LICENSE), copyright © 2026 Dave Campion. External benchmarks and third-party dependencies remain under their respective licenses. Keep the copyright and permission notices with copies or substantial portions of the licensed material, as MIT requires.
+
+If you use the [Lean formalizations](targets/open-type-theory/) in research or a publication, please cite **Dave Campion**. Include the proof's file path or theorem name and the Git commit you used. See [`CITATION.cff`](CITATION.cff) for citation metadata. This scholarly citation request is not an additional license condition; continue to credit any underlying results to their original authors.
+
 ## Run it
 
 Use Linux with a working local Docker daemon, Python 3.11+, Lean via Elan, and a model already configured in Pi. From the project root:

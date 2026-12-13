@@ -10,17 +10,19 @@ The main issue is an omitted qualification in the informal overflow argument. I 
 
 ## Materials reviewed
 
-- [Challenge](targets/open-type-theory/tronci_storage_implies_adequacy/Challenge.lean) and [submitted theorem](targets/open-type-theory/tronci_storage_implies_adequacy/Submission.lean)
-- [All 44 Lean helper modules](targets/open-type-theory/tronci_storage_implies_adequacy/Submission/)
-- [Informal proof and research notes](targets/open-type-theory/notes/tronci.md)
-- [Supplied judge report](targets/open-type-theory/tronci_storage_implies_adequacy/.judge/report.json) and [judge wrapper](targets/judge.sh)
-- [Trusted definitions and sanity lemmas](targets/open-type-theory/shared/Support/Tronci.lean)
+- [Challenge](Challenge.lean) and [submitted theorem](Submission.lean)
+- [All 44 Lean helper modules](Submission/)
+- [Informal proof](notes/tronci.md) and [research notes](notes/research.md)
+- Supplied judge report (`.judge/report.json`) and [judge wrapper](../../judge.sh)
+- [Trusted definitions and sanity lemmas](../shared/Support/Tronci.lean)
+
+> **Editorial note:** The note line numbers below refer to the original working document. The links now point to the corresponding sections of the reorganized notes, which incorporate the overflow qualification and mark the earlier special cases as historical.
 
 ## 1. Findings
 
 ### Medium — The informal overflow argument needs a qualification
 
-[Notes, line 48](targets/open-type-theory/notes/tronci.md#L48):
+[Notes, line 48](notes/tronci.md#trial-outcomes):
 
 > Starting at zero real slots on B, if the first padding cell survives, the real stack can never cross w, and every spine height on B is at most w
 
@@ -38,7 +40,7 @@ O = λy f.y H t f
 
 Both `O (paint t) f` and `O t f` head-reduce to `f t`. The second trace reaches `H I I I I t f`, with peak height `p = 6`. At trial width `w = 3`, the native first input supplies four arguments without instrumentation. After `H` consumes the first, its translated push replaces the real slot carrying `t`, not the first padding cell. The first continuation passes this gate to the second invocation. The gate is reached with seven arguments and the first padding cell intact, despite `6 > 3`.
 
-This example tests the local inference, not the existence of a counterexample numeral system. [MeterTrial.lean:104–112](targets/open-type-theory/tronci_storage_implies_adequacy/Submission/MeterTrial.lean#L104) handles the early-hit branch separately before using the padding flag to conclude `p ≤ w`. **No Lean proof change is needed.**
+This example tests the local inference, not the existence of a counterexample numeral system. [MeterTrial.lean:104–112](Submission/MeterTrial.lean#L104) handles the early-hit branch separately before using the padding flag to conclude `p ≤ w`. **No Lean proof change is needed.**
 
 ### Low — Judge coverage differs from helper-directory coverage
 
@@ -46,11 +48,11 @@ The submission transitively imports 34 of the 44 helper modules. The final theor
 
 ### Low — Stale descriptions of the final proof
 
-[Notes, line 126](targets/open-type-theory/notes/tronci.md#L126) says the submission invokes the tree-case proof, and [line 143](targets/open-type-theory/notes/tronci.md#L143) says it uses the head-fresh case. Neither is on the final proof path. [Submission.lean:9–11](targets/open-type-theory/tronci_storage_implies_adequacy/Submission.lean#L9) applies `Machine.Meter.sufficient` directly. Mark the older descriptions as historical. The [catalogue](targets/open-type-theory/CATALOGUE.md#L31) also still lists the conjecture as open.
+[Notes, line 126](notes/modules.md#lockstep-comparison-and-trees) says the submission invokes the tree-case proof, and [line 143](notes/modules.md#head-fresh-replay) says it uses the head-fresh case. Neither is on the final proof path. [Submission.lean:9–11](Submission.lean#L9) applies `Machine.Meter.sufficient` directly. Mark the older descriptions as historical. The [catalogue](../CATALOGUE.md#L31) also still lists the conjecture as open.
 
 ### Low — The report does not identify the submitted source snapshot
 
-The supplied JSON says `sandboxed: false` and marks build and export stages as skipped. [The wrapper](targets/judge.sh#L182) builds and exports the challenge and submission in separate Docker containers, then runs the comparator on those exports in another container, disabling the comparator’s own sandbox. I reproduced this behavior. It is not evidence of a verification bypass.
+The supplied JSON says `sandboxed: false` and marks build and export stages as skipped. [The wrapper](../../judge.sh#L182) builds and exports the challenge and submission in separate Docker containers, then runs the comparator on those exports in another container, disabling the comparator’s own sandbox. I reproduced this behavior. It is not evidence of a verification bypass.
 
 The trusted-input pin does not cover the submitted proof. For publication, archive the submission sources and a digest manifest alongside the judge report. Snapshot identifiers are recorded below.
 
@@ -78,7 +80,7 @@ The experiment scripts provide supporting evidence only. Neither the finite sear
 
 I compared the definitions with [Nour, §§2.1 and 3.1](https://arxiv.org/html/0905.0574#S3.SS1). The trusted file uses capture-avoiding de Bruijn substitution, full contextual β-conversion without η, and a separate head-reduction relation. A numeral system consists of distinct closed β-normal terms with closed successor and zero test. Adequacy asks for one closed predecessor on all positive inputs, with no condition at zero.
 
-The critical [storage definition, lines 164–169](targets/open-type-theory/shared/Support/Tronci.lean#L164), has the right quantifier order: one closed operator `O`; for each `n`, one closed `τₙ =β dₙ`; for every presentation `θ =β dₙ` and fresh `f`, actual head reduction `O θ f ≻ f τₙ`. Merely obtaining a β-equivalent payload is not enough. The representative need not be normal.
+The critical [storage definition, lines 164–169](../shared/Support/Tronci.lean#L164), has the right quantifier order: one closed operator `O`; for each `n`, one closed `τₙ =β dₙ`; for every presentation `θ =β dₙ` and fresh `f`, actual head reduction `O θ f ≻ f τₙ`. Merely obtaining a β-equivalent payload is not enough. The representative need not be normal.
 
 I verified two additional Lean proofs in scratch, both using only the permitted axioms:
 
@@ -103,7 +105,7 @@ These checks do not relax the requirement that the stored representative itself 
 
 ### Why the replay is uniform
 
-The critical quantifier order in [MeterPad.lean:62–63](targets/open-type-theory/tronci_storage_implies_adequacy/Submission/MeterPad.lean#L62) is:
+The critical quantifier order in [MeterPad.lean:62–63](Submission/MeterPad.lean#L62) is:
 
 ```lean
 ∃ k, k ≤ p+1+(w+1) ∧
@@ -112,7 +114,7 @@ The critical quantifier order in [MeterPad.lean:62–63](targets/open-type-theor
 
 The count `k` is chosen **before** the gate `g`. A replay using a selector can therefore measure the length needed by a different gate, even if every argument changes. This is the key distinction from the earlier approach that required independence of the argument contents.
 
-In the hit case, `w ≤ p`. If the recursive answer is `b ≥ p`, then `k ≤ p+w+2 ≤ 2b+2`, so the replay window is wide enough. At `w = p+1`, a hit is impossible, and the recursive argument is unnecessary. This supplies the base case without a runtime stopping test. [MeterReplay.lean:96–110](targets/open-type-theory/tronci_storage_implies_adequacy/Submission/MeterReplay.lean#L96) obtains the width program `W` before introducing `n`.
+In the hit case, `w ≤ p`. If the recursive answer is `b ≥ p`, then `k ≤ p+w+2 ≤ 2b+2`, so the replay window is wide enough. At `w = p+1`, a hit is impossible, and the recursive argument is unnecessary. This supplies the base case without a runtime stopping test. [MeterReplay.lean:96–110](Submission/MeterReplay.lean#L96) obtains the width program `W` before introducing `n`.
 
 ### Why the final comparison suffices
 
