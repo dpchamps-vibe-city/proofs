@@ -1,0 +1,48 @@
+# Independent review: uniform quotation implies separability
+
+**The project implication is correctly stated and proved.** I found no mathematical defect or counterexample. The pinned judge accepted a fresh source copy. Independently, I proved a left inverse for the actual numeric code and constructed a quotable, separable normal family with **neither** a λ-enumerator **nor** a λ-term returning its given indices. Those two stronger conclusions really would be false.
+
+## Formalization fidelity
+
+The [project claim](README.md) and [research notes](notes/research.md) ask whether one quoter of the normal representatives suffices for separation, without any effectiveness assumption on their listing. In [Statman–Barendregt, final layout](https://cs.ru.nl/~henk/2005.Statman-Barendregt.pdf), Def. 1(i–iv) fixes closed combinators, β-conversion and `cₙ = λf x. fⁿ x`. The paragraph before Def. 6 and its two clauses require one combinator taking every member of `V` to some `cₙ`, with `DM = DN` iff `M = N` on `V`. There is no prescribed numbering. Here `V` is the β-closure of the range **among closed terms** (Def. 10(iii)). This is a project extension, not an arrow of Theorem 20: that theorem assumes an infinite RE, β-closed V-set (Def. 16), and none of its five conditions is this tree quoter. In particular, the proof here does not assume the enumeration in Lemma 11.
+
+I checked the [challenge](Challenge.lean) against the elaborated root theorem. Its full content is:
+
+* For every injective `d : ℕ → Term` of closed β-normal forms, suppose there is **one closed** `Q` such that, for every `n` and every term `θ =β dₙ`, `Q θ =β syntaxCode(dₙ)`.
+* Then there are **one closed** `D` and one injective `L : ℕ → ℕ` with `D dₙ =β c_{L(n)}` for every `n`.
+
+No implicit family operations, typeclass assumptions, storage operator or index argument occur. [Nour §2.1, notations 1, 4, 5 and §3.1](https://arxiv.org/pdf/0905.0574) supply the β, base-first numeral and substitution conventions and the normal-family/presentation background, not this implication. Only the sequence part of Nour's numeral system is required, not successor or zero test.
+
+[Terms and β](Support/Tronci.lean#L33) represent syntax modulo α: at depth `k` the first `k` indices name enclosing binders, innermost first, and `k+i` names free variable `i`. Choosing fresh binder names inverts this reading. Under λ, substitution fixes zero and shifts each substituted image; contraction replaces zero and lowers other indices. `Conv` is the equivalence closure of contraction in **all** contexts, including arguments and bodies, not head reduction or βη. [Uniqueness of normal forms](Support/Tronci.lean#L518) makes the distinct representatives distinct β-classes. The [syntax code](Support/TronciQuote.lean#L130) stores indices as data, is closed and normal, and reflects even conversion of codes to equality of input trees. `IsQuoter` allows open `θ`; congruence makes testing just `dₙ` equivalent. The code function itself does not normalize `θ`.
+
+The indexed conclusion is exactly Def. 6 on this `V` ([`isSeparator_iff`](Support/StatmanBarendregt.lean#L153)). For `M =β dᵢ`, congruence gives `DM =β c_{L(i)}`. Equal outputs force equal numeral values, then equal indices and convertible inputs; the reverse is congruence. Conversely, choose the numeral values on the closed representatives using clause (i); clause (ii) and distinct normal forms force injectivity. This is not a demand for a λ-program computing `L` from `n`.
+
+## Proof soundness
+
+[The numeric argument](Submission.lean#L33) separates variables, abstractions and applications by residues `0,1,2` modulo three. Within an application it uses `p(a,b) = 2ᵃ(2b+1)`. Cancelling common twos leaves odd versus even if exponents differ, including when one is zero. The common power is positive, so cancellation also recovers `b`. Structural induction now recovers the ordered tree. This alone would not implement a separator.
+
+[The λ-arithmetic](Submission.lean#L128) uses `Bₙ = λz s. sⁿ z`. Addition computes `m (n z s) s` under the two remaining lambdas, not by an η or extensionality rule. `pairN` iterates doubling **a** times from the odd seed `succ(double b)`. Thus the closed variable, application and abstraction handlers `H,G,F` compute `3i`, `3p(a,b)+2`, `3a+1` respectively.
+
+[The critical fold](Submission.lean#L336) supplies **`H G F`** to `λv a l. body`, although the helper is called `foldBody F G H`. The three contractions substitute `up²(single H)`, `up(single G)`, then `single F`. Composition gives `0 ↦ F, 1 ↦ G, 2 ↦ H, i+3 ↦ var i`; the protective shifts cancel even for open handlers. The closed `Bᵢ` payloads are unchanged. An abstraction *node* applies `F`, not a new binder. Induction using congruence in both child positions therefore yields `B_{treeCode(t)}`.
+
+[The actual witness](Submission.lean#L412) is `sepD Q = λx. flipArgs (Q x H G F)`. Closedness of `Q` and the constants justifies insertion under λ. `flipArgs = λb f x. b x f` converts the result to the paper's convention by β under the binders. Only the host proof names `L(n) = treeCode(dₙ)` and uses `hd.distinct`; the term receives no such data. No circular appeal to separation, enumeration or the storage equivalences was needed.
+
+**Verification (2026-12-13 UTC).** I replayed `bash targets/judge.sh --expect "$pin" "$copy"` in the repo root on a same-basename, source-only scratch copy with dereferenced support and no cached artifacts. The independently supplied pin was `755a070d45eb2b03ae9408ee076a753ee9f33de6783262570ba33bda116c50af`; reviewed `Submission.lean` SHA-256 `4ae77f4e7cfc7d86bd6b776897b220fe422a420531f084e07602934b33e1ea21`. **ACCEPTED**: statement comparison, axiom check, Lean default and NanoDa all succeeded. The sole [configured](config.json) target `sb_quotation_implies_separable` prints exactly `propext`, `Classical.choice`, `Quot.sound`. The inspected arithmetic, substitution, fold, closure and support lemmas use subsets of these. I found no admitted step, unchecked computation or shadowed goal.
+
+## Attempts to break it
+
+A refutation needs one normal family and uniform quoter for which **every** closed candidate separator fails. The following checks do not invoke the submitted implication or its proof lemmas.
+
+* **Deny access to the enumeration and the indices.** [Diagonal.lean](notes/adversarial-proofs/Diagonal.lean#L84) imports no submission. List all terms `eᵢ` in the metatheory. At positions `2i,2i+1` put `B_{3i+1}` in whichever position makes `eᵢ` fail to return its index: second if it returns `c_{2i}`, first otherwise. Use `B_{3i}` for the other position iff no `eᵢ cₖ` converts to it; otherwise use `B_{3i+2}`. Disjoint blocks give injectivity. Every proposed enumerator thus either misses a class or produces an outsider. Nevertheless `churchQuoter` quotes and `flipArgs` separates this very family. The classical choice of a hostile listing is not a λ-enumeration. In [Audit.lean](notes/adversarial-proofs/Audit.lean#L121) `two_inputs` also verifies a closed binary program: applying it to any closed `Q` contracts to the exact submitted `sepD Q`, whose next contraction works for **any** `θ`.
+* **Force a numeric collision.** [DecodeTest](notes/adversarial-proofs/Audit.lean#L42) unpacks the exponent by prime factorization, divides off the power and halves the odd quotient. Decoding by residue with fuel `z+1` is a left inverse on **every** `treeCode`, since both children are smaller than the pair. Codes for `var 0`, `λ.0`, `0 0` are `0,1,5`. The actual λ-pairing on `(0,0),(0,3),(3,0)` gives `1,7,8`. Dropping the odd seed's `+1` would collapse every `(a,0)`.
+* **Swap or capture handlers.** [Checks.lean](notes/adversarial-proofs/Checks.lean#L34) proves a bounded evaluator preserves `Conv`; concrete outputs are checked by definitional equality, at call depths 12–64, not by trusting a search. Open handlers `var 0,1,2` on `λ.(0 3)` put the right marker at each node. Under an extra actual binder, the spine `0 1 2 3 7` becomes `0 3 2 1 4`: the bound zero survives and the tail drops by three. Both results match `sub3`.
+* **Quote the wrong syntax.** [The open presentation](notes/adversarial-proofs/Checks.lean#L99) `λx f. (λ_. f x) (u v w)` erases three free variables under two binders. Its quoter returns the code of `B₁`, provably not its raw code; the submitted separator gives `c₂₁₁` on both presentations. A raw quoter would have to send convertible inputs to nonconvertible codes.
+* **Reverse the application or omit the flip.** [End-to-end tests](notes/adversarial-proofs/Checks.lean#L128) use two genuine quotable normal families. On `B₀,B₁` the labels are `31,211`; on `c₀,c₁` with a separately verified quoter they are `4,238`. The two ones reverse the children. `unflipped_fails` proves `Bₙ` is not β-convertible to **any** `cₘ`, so skipping the flip is not a harmless relabelling. As a separate negative control, the repeated `B₀` family admits the quoter but not injective indexed labels; it violates precisely the distinctness hypothesis, not the theorem.
+
+**Replay.** From the repository root, with `SCRATCH` an existing disposable directory outside the repository:
+
+```sh
+bash targets/open-type-theory/sb_quotation_implies_separable/notes/adversarial-proofs/replay.sh "$SCRATCH"
+```
+
+I reran the [saved script](notes/adversarial-proofs/replay.sh) from a fresh copy. It judges the unmodified source first, then runs the separate Lean checks. To inspect private declarations it appends `Audit.lean` only to a separate scratch `Inspected.lean`. All review proofs checked with at most the permitted axioms. These tests are independent evidence, not additional NanoDa verdicts or exhaustive testing.
