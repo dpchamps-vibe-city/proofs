@@ -6,7 +6,7 @@
 
 ## Recursive first-hit replay
 
-All six modules below are in `Tronci.Machine.Meter`.
+All six modules below are in `Tronci.Machine.Meter`. See [Recursive first-hit replay](recursive-first-hit-replay.md) for the argument and a worked example.
 
 | Module | Main declarations | Role in the proof |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Informal proof: storage implies adequacy
 
-[Recursive first-hit replay](../README.md) · [Lean module guide](modules.md) · [Research history](research.md) · [Experiments](experiments.md)
+[Overview](../README.md) · [Recursive first-hit replay](recursive-first-hit-replay.md) · [Lean module guide](modules.md) · [Research history](research.md) · [Experiments](experiments.md)
 
 The [submission](../Submission.lean) for Nour §3.1 in the pure λ-calculus was accepted by the pinned judge on 2026-12-13 UTC (Lean default and NanoDa; see [verification details](../second-independent-review.md#2-independent-verification)).
 
@@ -66,7 +66,7 @@ If the simulation reaches f, exactly one real slot remains, of syntax u. Because
 
 With fewer than w real slots at a translated push, only padding after the first cell is affected. At exactly w the first cell is replaced by g permanently. Above w a real slot becomes a gate, possibly duplicated or discarded later. Inserting a gate does not by itself demand it.
 
-Suppose **the second simulation reaches its final observer without first demanding a gate, and the first padding cell is intact there**. All pushes on B are translated. Starting from zero real slots, crossing w would require a push at exactly w and would permanently replace that cell. Each application push preserves total height, and at each λ-pop or final variable head the height equals the real stack length. Thus the complete trace B has height at most w, so p ≤ w. At an early gate hit the simulation covers only a prefix; an intact first cell then does **not** justify this conclusion (see the [seven-argument example](../README.md#worked-example-seven-arguments-and-an-intact-sentinel)).
+Suppose **the second simulation reaches its final observer without first demanding a gate, and the first padding cell is intact there**. All pushes on B are translated. Starting from zero real slots, crossing w would require a push at exactly w and would permanently replace that cell. Each application push preserves total height, and at each λ-pop or final variable head the height equals the real stack length. Thus the complete trace B has height at most w, so p ≤ w. At an early gate hit the simulation covers only a prefix; an intact first cell then does **not** justify this conclusion (see the [seven-argument example](recursive-first-hit-replay.md#worked-example-seven-arguments-and-an-intact-sentinel)).
 
 On the other hand, any replacement of a real slot or the first padding cell requires at least w real slots **before** that push, hence height ≥ w+1, implying w ≤ p by §1. The [simulation](../Submission/MeterSim.lean) is by induction on remaining spine contractions, then on closures and translated syntax. Combining both calls gives the dichotomy [Meter.two](../Submission/MeterTrial.lean#L79):
 
