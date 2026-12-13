@@ -12,4 +12,5 @@ open Tronci
 
 theorem tronci_krivine_of_proper :
     ∀ (d : Nat → Term) (O : Term), IsStorageOperator d O → IsKrivineStorageOperator d O := by
-  sorry
+  intro d O h
+  exact h.krivine

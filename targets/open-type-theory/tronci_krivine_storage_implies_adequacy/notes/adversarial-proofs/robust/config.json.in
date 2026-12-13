@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["Tronci.Review.joint", "Tronci.Review.stronger", "Tronci.Review.noZeroTestNeeded", "Tronci.Review.ClosedOnly.equivalent"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

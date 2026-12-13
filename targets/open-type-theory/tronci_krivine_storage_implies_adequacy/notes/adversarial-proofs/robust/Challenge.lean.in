@@ -1,0 +1,23 @@
+import Support.TronciQuote
+import Support.TronciKrivine
+
+namespace Tronci.Review
+open Term
+
+theorem joint : IsNumeralSystem church ∧ ∃ O, IsKrivineStorageOperator church O ∧ ¬ IsStorageOperator church O := by sorry
+
+theorem stronger (O : Term) (co : O.Closed) : ∃ Q Δ : Term, Q.Closed ∧ Δ.Closed ∧ ∀ d,
+    IsNormalFamily d → IsKrivineStorageOperator d O → IsQuoter d Q ∧ IsDiscriminator d Δ := by sorry
+
+theorem noZeroTestNeeded (d : Nat → Term) (hd : IsNormalFamily d) (hs : ∃ S, IsSuccessor d S)
+    (store : HasKrivineStorageOperator d) : (∃ Z, IsZeroTest d Z) ∧ IsAdequate d := by sorry
+
+namespace ClosedOnly
+
+theorem equivalent {d : Nat → Term} (hd : ∀ n, (d n).Closed) (O : Term) :
+    IsKrivineStorageOperator d O ↔
+    O.Closed ∧ ∀ n, ∃ τ : Term, Conv τ (d n) ∧ ∀ θ, θ.Closed → Conv θ (d n) →
+      ∀ f, τ.Fresh f → ∃ σ, HeadRed (O ⬝ θ ⬝ var f) (var f ⬝ τ.subst σ) := by sorry
+
+end ClosedOnly
+end Tronci.Review
