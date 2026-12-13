@@ -24,3 +24,6 @@ node_modules/
 
 # Private research roadmap and problem queue (kept local)
 /targets/open-type-theory/CATALOGUE.md
+
+# Downloaded papers and their text extractions (third-party copyright; kept local)
+/targets/open-type-theory/sources/
