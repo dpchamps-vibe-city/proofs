@@ -21,3 +21,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Private research roadmap and problem queue (kept local)
+/targets/open-type-theory/CATALOGUE.md
