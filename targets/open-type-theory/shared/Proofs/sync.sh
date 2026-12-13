@@ -8,6 +8,7 @@ workspaces=(
   tronci_storage_successor_implies_full_adequacy
   tronci_storage_iff_quotation
   tronci_adequacy_implies_storage
+  tronci_nonadequate_numeral_system
   tronci_krivine_storage_implies_adequacy
 )
 

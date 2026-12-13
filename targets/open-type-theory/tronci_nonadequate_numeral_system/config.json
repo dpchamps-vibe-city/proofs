@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["tronci_nonadequate_numeral_system"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
