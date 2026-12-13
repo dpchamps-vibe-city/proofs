@@ -27,11 +27,9 @@ The [proper-storage proof](../tronci_storage_implies_adequacy/README.md) reads b
 
 Its syntax depends on both `θ` and `f`, but one β-step discards that entire argument. The proof below recovers the syntax of the **normal form** `dₙ` without needing to read the discarded parts.
 
-## How the proof works
+## 1. Identify what can be erased
 
 Start with [`KRead.reader`](Submission/KReader.lean#L10). It shows that there is a single λ-program `Q`, depending only on `O`, such that `Q dₙ =β code(dₙ)` for all `n`. The program receives the numeral itself, not its syntax, its index, or the template. The Lean proof establishes existence: `Q` is a β-class, and no explicit predecessor term is written out.
-
-### 1. Identify what can be erased
 
 Fix `t = dₙ`. In the proof only, make two presentations of `t` by wrapping every node `a` in one of two ways, with `z` unused, `m` a free marker distinct from `f`, and `I` the identity:
 
@@ -43,13 +41,13 @@ The two head reductions stay in step except that removing a wrapper on the right
 
 [`Twin.mask`](Submission/KTwin.lean#L126) shows that replacing surviving wrappers and occurrences of `f` by a hole `m` changes only free-variable occurrences or applications of two free variables in the template. Neither contains a β-redex. [`Mask.preserves`](Submission/KMask.lean#L93) follows the template’s reduction to its closed normal form, where no holes can remain. Thus the stripped term `u` still satisfies `u =β t`.
 
-### 2. Find a sufficient stack bound
+## 2. Find a sufficient stack bound
 
 Storage now gives a second run `O u f ≻ f y`, even though `u` may be open. If this run has at most `p` pending arguments at any point, the first marked run has at most `p+1` ([`boundA`](Submission/KTrial.lean#L22)): each of its steps is matched by zero or more steps of the second run, and at matched states only a wrapper still at the head adds an argument. The second output `y` need not equal the first.
 
 The [width search](Submission/MeterReplay.lean) tries one width at a time. Each trial starts an instrumented storage call. If that call reaches its continuation without demanding a gate, the continuation passes the **actual** first result to a second instrumented call. Either call can stop early at a gate, and the search may replay a trial with a different gate. [`Safe.erase`](Submission/KPorts.lean#L26) changes only the syntax used in the proof, not the value passed at runtime. In the reference run on `u`, a hole at the head would be stuck at `m` and could not reach `f`. This lets the [simulation](Submission/KSim.lean) and [two-pass trial](Submission/KTrial.lean#L64) certify a sufficient width without inspecting the holes or knowing `p` in advance.
 
-### 3. Normalize partial syntax and search
+## 3. Normalize partial syntax and search
 
 With that width, the [extractor](Submission/KExtract.lean#L106) recovers a partial tree for `u`. At a hole, the purported code may be anything, even a divergent computation. Comparing these trees directly could therefore diverge. Instead, the [lazy normalizer](Submission/KLazy.lean#L66) exposes the head first and performs [substitution on partial codes](Submission/KPartial.lean#L81) without evaluating unused arguments. Since `u` has closed normal form `t`, the result is the exact code of `t`.
 
@@ -57,9 +55,9 @@ With that width, the [extractor](Submission/KExtract.lean#L106) recovers a parti
 
 Together with [Nour’s Theorem 8](../tronci_adequacy_implies_storage/README.md) and the [inclusion of proper storage in Krivine storage](../shared/Support/TronciKrivine.lean#L60), this gives equivalence **for numeral systems**. An individual Krivine operator [need not be proper](../shared/Support/TronciKrivine.lean#L354).
 
-## Verification and further reading
+## Proof and verification
 
-The pinned judge accepted the [submission](Submission.lean) against the [challenge](Challenge.lean) on 2026-12-13 UTC. Statement comparison, the permitted-axiom check, Lean default and NanoDa all passed. To check this workspace alone, run from the repository root:
+The pinned judge **ACCEPTED** the [submission](Submission.lean) against the [challenge](Challenge.lean) on 2026-12-13 UTC. Statement comparison, the permitted-axiom check, Lean default and NanoDa all passed. To check this workspace alone, run from the repository root:
 
 ```sh
 ws=targets/open-type-theory/tronci_krivine_storage_implies_adequacy

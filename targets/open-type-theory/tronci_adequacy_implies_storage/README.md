@@ -11,7 +11,7 @@ A [storage operator](../shared/Support/Tronci.lean#L164) must deliver the **same
 
 This is the known direction of the equivalence. [Tronci’s conjecture](../tronci_storage_implies_adequacy/README.md) asks for the converse: can a storage operator be used to construct a predecessor?
 
-## How the proof works
+## 1. Count down to a Church index
 
 Nour’s proof builds the stored term during the recursive countdown. This proof separates the work into two steps: compute the index as a Church numeral, then use that index to build the stored term.
 
@@ -22,6 +22,8 @@ C x =β Z x (church 0) (churchSucc (C (P x))).
 ```
 
 If `θ =β dₙ`, then `C θ =β church n` by induction. At zero the test discards the recursive call, so no behavior of `P d₀` is assumed. At a positive index, `P θ` presents the previous numeral. This part uses only β-conversion.
+
+## 2. Build the fixed payload by head reduction
 
 The [Church reader](Submission/Church.lean) upgrades that conversion to **exact head reduction**. For closed `S` and `z`, define `J = λk y. k (S y)` and `store = λt f. t f J z`. For any `t =β church n`, [weak-head factorization](Submission/Standard.lean) exposes the two binders, then the body one constructor at a time. With the base replaced by `f` and the iterator by `J`, each exposed iterator moves a copy of `S` onto the accumulator, without evaluating it. The base hands the accumulator to `f`. Thus `store t f ≻ f (Sⁿ z)` for every presentation, including open ones.
 
@@ -34,9 +36,9 @@ Taking `z = d₀`, the operator `λx. store (C x)` delivers exactly the same clo
 
 These checks adapt the temporary Lean proofs from the [second review](../tronci_storage_implies_adequacy/second-independent-review.md). `Submission/Church.lean` and `Submission/Standard.lean` are synced physical copies of the [canonical Tronci modules](../shared/Proofs/Tronci/Submission/), since each judgment builds from its own workspace. The trusted definitions and root `Submission.lean` are unchanged; the [post-cleanup pinned judge run](../notes/tronci.md#shared-proof-modules-and-post-cleanup-verification) accepted the synced sources.
 
-## Verification (2026-12-13 UTC)
+## Proof and verification
 
-The pinned judge accepted both directions separately. A separate clean build combining the two submissions also passed statement comparison, axiom checks, Lean and NanoDa for the equivalence, `church_hasStorageOperator`, `storage_nonvacuous` and `isStorageOperator_iff_closed`. Only `propext`, `Classical.choice` and `Quot.sound` were used. The combined check joined the two theorems as follows:
+On 2026-12-13 UTC the pinned judge **ACCEPTED** the [submission](Submission.lean) against the [challenge](Challenge.lean). The converse was judged separately. A separate clean build combining the two submissions also passed statement comparison, axiom checks, Lean and NanoDa for the equivalence, `church_hasStorageOperator`, `storage_nonvacuous` and `isStorageOperator_iff_closed`. Only `propext`, `Classical.choice` and `Quot.sound` were used. The combined check joined the two theorems as follows:
 
 ```lean
 theorem tronci_iff (d : Nat → Term) (hd : IsNumeralSystem d) :

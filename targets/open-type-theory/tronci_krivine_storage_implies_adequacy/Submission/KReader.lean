@@ -1,9 +1,9 @@
 import Submission.KExtract
 import Submission.KTrial
-import Submission.Equality
 
-/-! Reading the *normal form* rather than the representative means we
-need neither fixed instances nor an equality test on partial trees. -/
+/-! The reader depends only on `O`. Templates and runs certify its result.
+Reading the *normal form* rather than the representative means we need
+neither fixed instances nor an equality test on partial trees. -/
 namespace Tronci.Machine.KRead
 open Term Queries Window Expr
 

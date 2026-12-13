@@ -1,4 +1,5 @@
 import Support.TronciKrivine
+import Submission.Equality
 import Submission.KReader
 
 /-!

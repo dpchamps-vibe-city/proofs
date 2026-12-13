@@ -51,8 +51,17 @@ Never end a round with a partial proof offered as "best effort". If the round en
 Solving an open problem is an extraordinary claim. Before reporting it:
 
 1. Reread the trusted definitions and check that the proof doesn't exploit a mistake in them, such as a vacuous hypothesis or a relation that's too coarse. Write the conclusion in the notes.
-2. Write or update the proof workspace's `README.md`. Lead with the result and Lean statement, explain the definitions and proof with links to the relevant modules, distinguish citations from mechanized claims, and include the pinned verification command and verdict. Follow the [proper storage](../../targets/open-type-theory/tronci_storage_implies_adequacy/README.md) and [Krivine storage](../../targets/open-type-theory/tronci_krivine_storage_implies_adequacy/README.md) examples. Link longer supporting material under the workspace's `notes/`.
+2. Every accepted proof workspace needs its own top-level `README.md`, even when it shares all its helpers or has a family-level write-up. Use the structure below.
 3. Report the target, the judge's verdict, the informal argument and any remaining doubt.
+
+## Proof README structure
+
+Use [Nour’s two-function counterexample](../../targets/open-type-theory/nour_two_function_counterexample/README.md) as the model. The README is a standalone proof guide, not a progress log.
+
+1. **Result and exact Lean statement.** Open with a descriptive title and a bold one-sentence mathematical result. Link `Submission.lean` and show the judged declarations in a Lean code block. Include a supporting declaration only if it helps explain the result; identify which declarations the judge checks.
+2. **Definitions and scope.** In a short introduction, explain the decisive hypotheses, objects and quantifier order. Link the trusted definitions and the exact source passage; distinguish a literature result, a restricted calibration, and a project extension. State explicitly what is cited rather than mechanized.
+3. **Numbered proof steps.** Use headings like `## 1. Construct the witness`, with descriptive names, key equations where useful, and links to the Lean modules or lemmas proving each step. Explain how the steps discharge the conclusion, rather than listing module names alone.
+4. **Proof and verification.** Link `Challenge.lean`, give the pinned `bash targets/judge.sh --expect <digest> <repo-relative workspace>` command from the repository root, and record the date, verdict, statement and axiom checks, and both kernels. Include the local `targets/lean.sh` command if useful. Link longer notes and any independent review; do not conflate a judge verdict with a mathematical review or a review of a different source snapshot. Avoid scratch paths in reproducible commands.
 
 ## Notes template
 

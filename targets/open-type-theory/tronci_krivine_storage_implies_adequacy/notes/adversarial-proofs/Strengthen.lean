@@ -1,5 +1,6 @@
-import Submission.KReader
 import Support.TronciKrivine
+import Submission.Equality
+import Submission.KReader
 import Submission.Recode
 
 namespace Tronci.Review

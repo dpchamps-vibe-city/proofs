@@ -72,7 +72,15 @@ For `y = dₙ₊₁`, the first true comparison occurs at `x =β dₙ`. Thus [on
 
 ## Proof and verification
 
-[Submission.lean](Submission.lean) applies [Machine.Meter.sufficient](Submission/MeterReplay.lean#L96) to the [challenge](Challenge.lean). The pinned judge accepted the theorem on 2026-12-13 UTC: statement comparison, permitted-axiom check, Lean default and NanoDa all passed. See the [first review](first-independent-review.md) and [reproduction instructions and hashes](second-independent-review.md#5-reproducibility-and-scope). The recorded source-manifest hash uses `en_US.UTF-8` collation for `Submission/*.lean`.
+[Submission.lean](Submission.lean) applies [Machine.Meter.sufficient](Submission/MeterReplay.lean#L96) to the [challenge](Challenge.lean). The pinned judge **ACCEPTED** the theorem on 2026-12-13 UTC: statement comparison, permitted-axiom check, Lean default and NanoDa all passed. From the repository root:
+
+```sh
+ws=targets/open-type-theory/tronci_storage_implies_adequacy
+bash targets/lean.sh "$ws"
+bash targets/judge.sh --expect 04aa9cd699dceaf9ba8b19244381b50eb24ce873244f7ab5243339ff76314663 "$ws"
+```
+
+See the [first review](first-independent-review.md) and [reproduction instructions and hashes](second-independent-review.md#5-reproducibility-and-scope). The recorded source-manifest hash uses `en_US.UTF-8` collation for `Submission/*.lean`.
 
 - [Informal proof](notes/tronci.md) — the two simulations, reader equations and definition checks.
 - [Recursive first-hit replay](notes/recursive-first-hit-replay.md) — how the width search works, with a [seven-argument example](notes/recursive-first-hit-replay.md#worked-example-seven-arguments-and-an-intact-sentinel).

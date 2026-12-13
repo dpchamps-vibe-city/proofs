@@ -32,6 +32,11 @@ canonical=$proofs/Tronci
 export ELAN_TOOLCHAIN
 ELAN_TOOLCHAIN=$(<"$base/../../lean-toolchain")
 export LEAN_SRC_PATH=$canonical
+# The parser must resolve external imports too, but collect only copies canonical helpers.
+packages=${JUDGE_PACKAGES:-$base/../../smoke-tests/.lake/packages}
+for package in "$packages"/*/; do
+  LEAN_SRC_PATH+=":${package%/}"
+done
 
 collect() {
   local deps dep rel

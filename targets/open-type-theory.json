@@ -1,6 +1,6 @@
 {
   "benchmark": "open-type-theory",
-  "revision": "2026-12-13.5",
+  "revision": "2026-12-13.6",
   "track": "open-problems",
   "workspace_dir": "open-type-theory",
   "problems": [
@@ -19,6 +19,8 @@
     "tronci_krivine_counterexample",
     "nour_bohm_separation",
     "nour_two_function_counterexample",
+    "nour_adequate_implies_all_recursive",
+    "nour_literal_refutation",
     "sb_storage_equivalences",
     "sb_quotation_implies_separable",
     "sb_separable_implies_delta",

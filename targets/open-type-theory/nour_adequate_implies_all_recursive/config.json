@@ -1,0 +1,1 @@
+{"theorem_names": ["nour_adequate_implies_all_recursive"], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}

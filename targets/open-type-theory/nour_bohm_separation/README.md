@@ -10,7 +10,7 @@ theorem nour_bohm_separation (U V : Term) (cu : U.Closed) (cv : V.Closed)
 
 [Normality](../shared/Support/Nour.lean#L29) excludes both β- and η-redexes. The equations `B U =β T` and `B V =β F` use [β-conversion alone](../shared/Support/Tronci.lean#L98).
 
-## Proof idea
+## 1. Separate heads and arguments with collectors
 
 A normal form, after its leading lambdas, looks like `x M₁ … Mᵣ`. We want to follow a path to the first difference between the two terms. The same variable `x` can occur several times on that path, so replacing it by a fixed projection could force us to take the wrong branch.
 
@@ -26,7 +26,7 @@ Supply padding arguments up to `k`, then a selector `p`. Each visit to `x` can n
 - [Different heads](Submission/Bohm.lean#L156) with equal counts: give the two heads different tags and select the tag.
 - [Same head and count](Submission/Bohm.lean#L172): select a pair of differing arguments and continue with the distinguishing stack for that pair.
 
-## Why η-normality matters
+## 2. Open binders without losing the difference
 
 When both terms begin with a lambda, open both bodies with the same fresh variable `x`. When only one does, [compare](Submission/Bohm.lean#L334) `λx.M` and `N` by comparing `M` and `N x`, with `x` fresh for `N`. If these were identical, `λx.M` would have been an η-redex.
 

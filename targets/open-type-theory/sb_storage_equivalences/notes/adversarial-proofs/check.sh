@@ -23,6 +23,7 @@ if [[ ${1:-} == --judge ]]; then
 fi
 cp "$here/Audit.lean" "$out/"
 bash "$tools/lean.sh" "$out" Audit.lean
-cp "$ws/../shared/Proofs/Tronci/Submission/Nour.lean" "$out/Submission/"
+# Only noPadWitness needs the proper reader's equality test and Nour's obstruction.
+cp "$ws/../shared/Proofs/Tronci/Submission/"{MeterSim,Reader,Equality,Nour}.lean "$out/Submission/"
 cp "$here/Checks.lean" "$out/"
 bash "$tools/lean.sh" "$out" Checks.lean

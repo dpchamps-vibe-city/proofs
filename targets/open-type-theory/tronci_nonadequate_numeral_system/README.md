@@ -9,7 +9,7 @@ theorem tronci_nonadequate_numeral_system : ∃ d : Nat → Term,
 
 A [numeral system](../shared/Support/Tronci.lean#L143) consists of distinct closed β-normal terms with a closed successor and a closed zero test. It is **adequate** if one closed term `P` satisfies `P dₙ₊₁ =β dₙ` for every `n`. Nothing is required of `P d₀`. The [statement](Challenge.lean) makes no claim about storage, so this is not a counterexample to [Tronci’s conjecture](../tronci_storage_implies_adequacy/README.md).
 
-## The numerals
+## 1. Build the numerals, successor and zero test
 
 Let `pₙ` ignore its first `n` arguments and then act as the identity. Pair it with a flag that says whether the index is zero. With `⟨a,b⟩ = λs.s a b` and Church booleans `T` and `F`, the first three numerals are:
 
@@ -28,7 +28,7 @@ S = λd.⟨F, λx.(d F)⟩     S dₙ =β ⟨F, λx.pₙ⟩ = dₙ₊₁
 
 **A correction to §3.** The English text puts `pₙ₊₁` in `dₙ₊₁`; the French summary puts `pₙ` there. We follow the English indexing. The printed successor `λd.⟨F, λx.d⟩` wraps the entire pair: even at zero it gives `λx.d₀` instead of `λx.p₀` in the second component. The [Lean proof of `successor`](Submission.lean#L46) verifies the corrected projection `d F` for every index.
 
-## Why no predecessor works
+## 2. Rule out a predecessor
 
 Applying a payload to one dummy argument removes a binder. The difficulty is deciding **when to restore the zero flag**. If `P` were a predecessor, the following test, with distinct free variables `x` and `y`, would recognize one among all positive numerals:
 
@@ -53,7 +53,7 @@ This proves [`no_test`](Submission/Nour.lean#L93), which [`not_adequate`](Submis
 
 We start instead from the run at `p₁`, which we already know ends in `x`, and replay it with the payload unknown. His `y` case cannot happen in a run that ends in `x`, so it never comes up. Our first possibility is his `x` case, and our second is his third.
 
-## Verification
+## Proof and verification
 
 From the repository root, with the [judge prerequisites](../../README.md#scripts) installed:
 

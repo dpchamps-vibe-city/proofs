@@ -1,10 +1,12 @@
 import Submission
+import Support.StatmanBarendregt
+import Submission.Equality
 import Submission.Nour
 import Mathlib.Tactic.DeriveCountable
 
 /-!
 Adversarial checks, not part of the judged submission. Run `bash check.sh` here.
-The script stages the extra shared `Submission.Nour` lemma in a temporary workspace.
+The script stages the proper reader, its equality test and `Nour.no_test` for the negative case.
 -/
 
 namespace StorageReview

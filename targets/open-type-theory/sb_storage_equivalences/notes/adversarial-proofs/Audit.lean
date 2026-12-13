@@ -30,6 +30,9 @@ run_cmd do
       unless [``propext, ``Quot.sound, ``Classical.choice].contains ax do
         throwError "{name} depends on {ax}"
       axioms := axioms.insert ax
+  -- The enumerator and proper-reader machinery belong to the review controls only.
+  for md in [`Support.StatmanBarendregt, `Submission.MeterSim, `Submission.Reader, `Submission.Equality] do
+    if modules.contains md then throwError "unexpected submission import: {md}"
   let some th := env.find? ``sb_storage_equivalences | unreachable!
   logInfo m!"Constants in theorem type: {th.type.getUsedConstants}"
   logInfo m!"Workspace modules: {modules.toList.length}; axioms: {axioms.toList}"
@@ -40,6 +43,5 @@ run_cmd do
       ``Tronci.Storage.storage_of_quoter, ``Tronci.IsStorageOperator.krivine,
       ``Tronci.isKrivineStorageOperator_iff, ``Tronci.IsNormalFamily.distinct,
       ``Tronci.IsNumeralSystem, ``Tronci.IsZeroTest, ``Tronci.IsPredecessor,
-      ``Tronci.church_successor, ``Tronci.Machine.Meter.search, ``Tronci.Machine.search,
-      ``Tronci.Machine.KRead.discriminator, ``Tronci.Machine.Meter.reader] do
+      ``Tronci.church_successor, ``Tronci.Machine.Meter.search, ``Tronci.Machine.KRead.discriminator] do
     logInfo m!"{name}: {seen.contains name}"
