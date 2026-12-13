@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "theoremsearch": {
+      "url": "https://api.theoremsearch.com/mcp",
+      "exposure": "direct"
+    }
+  }
+}

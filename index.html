@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run comparison · Proof Harness</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap brand">
+    <span class="mark" aria-hidden="true">⊢</span><span>Proof Harness</span><span class="brand-separator" aria-hidden="true">/</span><span class="brand-area">Experiments</span>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">Benchmark results</p><h1 id="page-title">Compare runs</h1>
+        <p class="description">Compare models and tool profiles on the same Lean problems.</p></div>
+      <div class="refresh"><button id="refresh" type="button">Refresh</button>
+        <p id="connection" role="status">Loading run summaries…</p></div>
+    </section>
+    <div class="view-switch" role="group" aria-label="Results view">
+      <button type="button" id="show-compare" aria-controls="view-compare" aria-pressed="true">Compare two runs</button>
+      <button type="button" id="show-all" aria-controls="view-all" aria-pressed="false">All runs by problem</button>
+    </div>
+    <div id="view-compare">
+    <section class="side-by-side" aria-label="Runs to compare">
+      <div class="run-panel"><label for="run-a"><span class="slot">A</span> First run</label>
+        <select id="run-a" disabled><option value="">No run selected</option></select>
+        <div id="summary-a" class="run-summary"><p class="quiet">Waiting for a run.</p></div>
+      </div>
+      <div class="run-panel"><label for="run-b"><span class="slot slot-b">B</span> Second run</label>
+        <select id="run-b" disabled><option value="">No run selected</option></select>
+        <div id="summary-b" class="run-summary"><p class="quiet">Waiting for a run.</p></div>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-top"><div><p class="eyebrow">Matched by problem ID</p><h2 id="results-title">Per-problem results</h2></div>
+        <p id="flips" class="comparison-count" hidden></p>
+        <div id="chart-controls" class="chart-controls" hidden>
+          <label for="chart-metric">Plot</label>
+          <select id="chart-metric" aria-describedby="chart-scale">
+            <option value="output">Output tokens</option>
+            <option value="total">Total tokens</option>
+            <option value="seconds">Solver time</option>
+          </select>
+          <small id="chart-scale">Shared scale across problems</small>
+        </div>
+      </div>
+      <p id="comparison-note" class="comparison-note" hidden></p>
+      <p id="empty" class="empty">Run summaries are loading.</p>
+      <div id="results-table" class="table-wrap" role="region" aria-label="Per-problem comparison table" tabindex="0" hidden>
+        <table>
+          <thead><tr><th scope="col">Problem</th><th id="chart-heading" scope="col">Output tokens</th><th id="col-a" scope="col">Run A</th><th id="col-b" scope="col">Run B</th><th scope="col">Change</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+    <section id="view-all" class="results" aria-labelledby="all-title" hidden>
+      <div class="results-top">
+        <div><p class="eyebrow">Accepted results only</p><h2 id="all-title">All runs by problem and model</h2></div>
+        <p id="all-count" class="comparison-count" hidden></p>
+      </div>
+      <div id="all-controls" class="all-controls" hidden>
+        <label for="all-problem">Problem<select id="all-problem"></select></label>
+        <label for="all-metric">Token metric<select id="all-metric">
+          <option value="output">Output tokens</option>
+          <option value="total">Total tokens</option>
+        </select></label>
+      </div>
+      <p id="all-empty" class="empty">No model runs yet.</p>
+      <div id="all-results" class="table-wrap" role="region" aria-label="Accepted results by model for the selected problem" tabindex="0" hidden>
+        <table class="all-runs-table">
+          <thead><tr><th scope="col">Model</th><th id="all-chart-heading" scope="col">Avg. output tokens</th><th scope="col">Avg. solver time</th><th scope="col">Accepted runs</th></tr></thead>
+          <tbody id="all-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details id="transcripts" class="results transcript">
+      <summary>Run transcripts <span class="quiet">· Live viewer</span></summary>
+      <div class="transcript-inner">
+        <p class="quiet">Pi logs can contain private inputs and tool results. They’re loaded only when this panel is open.</p>
+        <div class="transcript-controls">
+          <label for="transcript-run">Run<select id="transcript-run" disabled><option value="">No run selected</option></select></label>
+          <label for="transcript-problem">Problem<select id="transcript-problem" disabled><option value="">Current problem (auto)</option></select></label>
+          <label for="transcript-format">Format<select id="transcript-format"><option value="activity">Activity</option><option value="raw">Raw JSONL</option></select></label>
+          <button type="button" id="transcript-pause" disabled>Pause follow</button>
+        </div>
+        <div class="transcript-bar">
+          <p id="transcript-status" role="status">Open the viewer to load a transcript.</p>
+          <a id="transcript-download" hidden download>Download JSONL</a>
+        </div>
+        <pre id="transcript-output" aria-label="Transcript output" tabindex="0">No transcript loaded.</pre>
+      </div>
+    </details>
+    <footer>Results refresh every five seconds. Costs are Pi estimates when reported. The viewer fetches transcript data only when open.</footer>
+  </main>
+</body>
+</html>

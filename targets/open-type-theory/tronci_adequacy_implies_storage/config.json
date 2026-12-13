@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["tronci_adequacy_implies_storage"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

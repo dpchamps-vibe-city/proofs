@@ -1,0 +1,4 @@
+/.lake/
+/.fixtures/
+/lean-toolchain
+/__pycache__/

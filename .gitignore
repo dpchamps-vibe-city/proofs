@@ -1,0 +1,23 @@
+# Generated runs and judge output
+/artifacts/
+/.run-private/
+.judge/
+
+# Lean / Lake build output
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+
+# Python and Node dependencies / caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example

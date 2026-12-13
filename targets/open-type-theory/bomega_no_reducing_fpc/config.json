@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["bomega_no_reducing_fpc"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

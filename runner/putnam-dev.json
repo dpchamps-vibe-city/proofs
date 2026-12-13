@@ -1,0 +1,15 @@
+{
+  "benchmark": "putnambench",
+  "revision": "5fb50bbcdc24954889e571005dee91c199384360",
+  "track": "with-answer",
+  "problems": [
+    "putnam_1992_a1",
+    "putnam_1972_b3",
+    "putnam_1962_a5",
+    "putnam_2007_a1",
+    "putnam_2018_b2",
+    "putnam_2019_a1",
+    "putnam_2020_a2",
+    "putnam_2024_b1"
+  ]
+}
