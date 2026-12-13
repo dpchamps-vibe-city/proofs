@@ -23,6 +23,8 @@ An open problem has one workspace per direction, for example `bomega_fpc_exists`
 
 Never edit trusted files, `targets/judge.sh`, `targets/lean.sh`, or another problem's workspaces. The /task verifier pins a digest of the trusted files, so editing them makes every later verification fail. If a definition looks wrong or a statement seems mis-formalized, don't work around it. Record it under "Definition issues" in your notes and say so in your reply.
 
+When workspaces share proof helpers, maintain the canonical modules under `targets/<family>/shared/Proofs/` and use the family’s sync script, where available, to refresh the workspace copies.
+
 ## Each round
 
 1. **Read the notes** in `targets/<family>/notes/<problem>.md`, where `<problem>` is the shared stem (`bomega`). Create the file from the template below on the first round. It's the only memory that survives between rounds and sessions.

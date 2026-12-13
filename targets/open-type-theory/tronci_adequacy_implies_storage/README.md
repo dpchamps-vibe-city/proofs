@@ -32,7 +32,7 @@ Taking `z = d₀`, the operator `λx. store (C x)` delivers exactly the same clo
 - [Attack 6](../tronci_storage_implies_adequacy/first-independent-review.md#attack-6-is-the-theorem-vacuous): `Tronci.church_hasStorageOperator` specializes the reader to `churchSucc` and `church 0`, **without using a predecessor**. `Tronci.storage_nonvacuous` combines this with `church_numeralSystem`. The general implication alone would not supply an instance.
 - [Attack 5](../tronci_storage_implies_adequacy/first-independent-review.md#attack-5-does-the-lean-statement-say-what-the-paper-says): [`Tronci.isStorageOperator_iff_closed`](../tronci_storage_implies_adequacy/ClosedOnly.lean) proves that restricting the test to closed inputs is equivalent for closed data. It keeps the same operator and the same fixed closed representatives.
 
-These checks adapt the temporary Lean proofs from the [second review](../tronci_storage_implies_adequacy/second-independent-review.md). `Submission/Standard.lean` is a byte-identical copy from the other direction, since each judgment builds from its own workspace. The trusted definitions and reviewed submission are unchanged.
+These checks adapt the temporary Lean proofs from the [second review](../tronci_storage_implies_adequacy/second-independent-review.md). `Submission/Church.lean` and `Submission/Standard.lean` are synced physical copies of the [canonical Tronci modules](../shared/Proofs/Tronci/Submission/), since each judgment builds from its own workspace. The trusted definitions and root `Submission.lean` are unchanged; the [post-cleanup pinned judge run](../notes/tronci.md#shared-proof-modules-and-post-cleanup-verification) accepted the synced sources.
 
 ## Verification (2026-12-13 UTC)
 

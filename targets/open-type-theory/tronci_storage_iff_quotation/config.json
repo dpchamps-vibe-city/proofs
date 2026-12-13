@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["tronci_storage_iff_quotation"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

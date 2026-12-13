@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["tronci_krivine_of_proper"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

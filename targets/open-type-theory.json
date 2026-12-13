@@ -1,6 +1,6 @@
 {
   "benchmark": "open-type-theory",
-  "revision": "2026-12-12.2",
+  "revision": "2026-12-13.2",
   "track": "open-problems",
   "workspace_dir": "open-type-theory",
   "problems": [
@@ -9,6 +9,12 @@
     "bomega_fpc_not_exists",
     "tronci_adequacy_implies_storage",
     "tronci_storage_implies_adequacy",
-    "tronci_counterexample"
+    "tronci_counterexample",
+    "tronci_storage_implies_discriminator",
+    "tronci_storage_successor_implies_full_adequacy",
+    "tronci_storage_iff_quotation",
+    "tronci_krivine_of_proper",
+    "tronci_krivine_storage_implies_adequacy",
+    "tronci_krivine_counterexample"
   ]
 }

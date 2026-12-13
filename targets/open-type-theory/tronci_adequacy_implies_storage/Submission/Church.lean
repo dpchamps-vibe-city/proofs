@@ -33,7 +33,7 @@ theorem beta₂ (t x y : Term) : Steps (lam (lam t) ⬝ x ⬝ y) (t.subst (args 
 
 /-- The source may have redexes before and between the two binders. Do not
 normalize the body: its remaining standard reduction is used under `args`. -/
-private theorem open₂ {t body : Term} (h : StdRed t (lam (lam body))) (x y : Term) :
+theorem open₂ {t body : Term} (h : StdRed t (lam (lam body))) (x y : Term) :
     ∃ b, StdRed b body ∧ Steps (t ⬝ x ⬝ y) (b.subst (args x y)) := by
   cases h with
   | lam a h =>
