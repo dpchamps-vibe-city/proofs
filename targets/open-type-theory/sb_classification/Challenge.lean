@@ -23,6 +23,10 @@ The first witness, `sb_separable_without_storage`, strengthens the accepted
 its tagged pairs (`SBDelta.Tagged.project` in `TaggedIdentity.lean`). The other three
 witnesses are `sb_delta_without_separation`, `sb_storage_without_enumeration` and
 `sb_enumeration_without_delta`, respectively.
+
+Both final clauses come from the accepted `sb_profiles`, which makes the classification
+complete: normal families realize exactly the six allowed profiles, and for numeral
+systems adequacy in the given order is equivalent to having a Church discriminator.
 -/
 
 open Tronci StatmanBarendregt
@@ -41,5 +45,10 @@ theorem sb_classification :
     (∃ d : Nat → Term, IsNormalFamily d ∧ Separable d ∧ ¬ HasStorageOperator d) ∧
     (∃ d : Nat → Term, IsNormalFamily d ∧ (∃ Δ, IsDiscriminator d Δ) ∧ ¬ Separable d) ∧
     (∃ d : Nat → Term, IsNormalFamily d ∧ HasStorageOperator d ∧ ¬ LambdaEnumerable d) ∧
-    (∃ d : Nat → Term, IsNumeralSystem d ∧ LambdaEnumerable d ∧ ¬ ∃ Δ, IsDiscriminator d Δ) := by
+    (∃ d : Nat → Term, IsNumeralSystem d ∧ LambdaEnumerable d ∧ ¬ ∃ Δ, IsDiscriminator d Δ) ∧
+    (∀ s p δ e : Prop,
+      (∃ d : Nat → Term, IsNormalFamily d ∧ (HasStorageOperator d ↔ s) ∧
+        (Separable d ↔ p) ∧ ((∃ Δ, IsDiscriminator d Δ) ↔ δ) ∧ (LambdaEnumerable d ↔ e)) ↔
+      ((s → p) ∧ (p → δ) ∧ (e → δ → s))) ∧
+    (∀ d : Nat → Term, IsNumeralSystem d → (IsAdequate d ↔ ∃ Δ, IsDiscriminator d Δ)) := by
   sorry

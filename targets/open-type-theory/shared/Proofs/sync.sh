@@ -25,6 +25,7 @@ workspaces=(
   sb_enumeration_without_delta
   sb_separable_without_storage
   sb_classification
+  sb_profiles
 )
 
 case "$#:${1:-}" in

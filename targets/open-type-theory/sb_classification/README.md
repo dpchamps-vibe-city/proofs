@@ -1,8 +1,10 @@
-# Storage, separability and adequate enumeration
+# Complete classification of storage, separability, Church δ and enumeration
 
-**For an injective family of closed β-normal terms, an adequate enumeration exists exactly when the family has both proper storage and a λ-enumerator.** Without an enumerator, storage implies separability and separability implies a Church discriminator, but neither implication reverses.
+**Normal families realize exactly six profiles of proper storage, separability, Church δ and λ-enumerability; for numeral systems, Church δ is equivalent to adequacy in the given order.** An adequate enumeration of the underlying set exists exactly when the family has both proper storage and a λ-enumerator.
 
-The judge checks the single declaration `sb_classification`, imported by [Submission.lean](Submission.lean) from [Classification.lean](Submission/Classification.lean):
+[**Read the informal proof: When does an equality test suffice?**](INFORMAL_PROOF.md) It derives the implications, constructs all six witnesses, and explains why a lock and key can test equality without supplying a numerical label.
+
+The judge checks the single declaration `sb_classification`. [Submission.lean](Submission.lean) gives this name to [`SBComplete.classification`](Submission/CompleteClassification.lean), which combines the original implications and witnesses with both conclusions of [sb_profiles](../sb_profiles/README.md):
 
 ```lean
 theorem sb_classification :
@@ -19,7 +21,12 @@ theorem sb_classification :
     (∃ d : Nat → Term, IsNormalFamily d ∧ Separable d ∧ ¬ HasStorageOperator d) ∧
     (∃ d : Nat → Term, IsNormalFamily d ∧ (∃ Δ, IsDiscriminator d Δ) ∧ ¬ Separable d) ∧
     (∃ d : Nat → Term, IsNormalFamily d ∧ HasStorageOperator d ∧ ¬ LambdaEnumerable d) ∧
-    (∃ d : Nat → Term, IsNumeralSystem d ∧ LambdaEnumerable d ∧ ¬ ∃ Δ, IsDiscriminator d Δ)
+    (∃ d : Nat → Term, IsNumeralSystem d ∧ LambdaEnumerable d ∧ ¬ ∃ Δ, IsDiscriminator d Δ) ∧
+    (∀ s p δ e : Prop,
+      (∃ d : Nat → Term, IsNormalFamily d ∧ (HasStorageOperator d ↔ s) ∧
+        (Separable d ↔ p) ∧ ((∃ Δ, IsDiscriminator d Δ) ↔ δ) ∧ (LambdaEnumerable d ↔ e)) ↔
+      ((s → p) ∧ (p → δ) ∧ (e → δ → s))) ∧
+    (∀ d : Nat → Term, IsNumeralSystem d → (IsAdequate d ↔ ∃ Δ, IsDiscriminator d Δ))
 ```
 
 ## Definitions and scope
@@ -61,14 +68,31 @@ For a numeral system the [predecessor implication](Submission/StorageImpliesAdeq
 | [Storage without enumeration](Submission/StorageWithoutEnumeration.lean) | Select one of Church `2i, 2i+1` per row to make enumerator `i` omit a selected class or include an excluded one. Church storage restricts to the selection. |
 | [Enumeration without δ](Submission/EnumerationWithoutDelta.lean) | A [nonadequate numeral system](Submission/NonadequateNumeralSystem.lean) is enumerated by its successor. A δ would yield storage by Step 2, then a predecessor by Step 3. |
 
+## 5. Complete the classification
+
+Write the bits in the order proper storage `s`, separability `p`, Church discrimination `δ`, λ-enumerability `e`. Steps 1–2 give `s → p`, `p → δ` and `e ∧ δ → s`. [`SBComplete.profiles`](Submission/CompleteClassification.lean) proves sufficiency by choosing one family for all four requested bits:
+
+- **Storage:** `p` and `δ` hold. [Church numerals](Submission/Church.lean) give `1111`; the diagonal Church subfamily gives `1110`.
+- **δ without storage:** enumeration is impossible. The tagged terms give `0110` and the lock–key pairs give `0010`.
+- **No δ:** neither separation nor storage can hold. The nonadequate numeral system gives `0001`. To get `0000`, combine its failure of δ with failure of enumeration as follows.
+
+Let `a` have profile `0001` and `b` have profile `1110`. Interleave `u₂ₙ = ⟨T,aₙ⟩` and `u₂ₙ₊₁ = ⟨F,bₙ⟩`, using [Definition 1(v)](../sources/statman-barendregt-2005-bohm-delta-numerals.txt#L37) pairs `⟨t,x⟩ = λz.z t x`. [TaggedUnion.lean](Submission/TaggedUnion.lean) proves normality, closedness and injectivity, then two reductions used by `SBComplete.neither`:
+
+1. A discriminator `Δ` for `u` would give `λx y. Δ ⟨T,x⟩ ⟨T,y⟩` for `a`, since `2m = 2n` iff `m = n`.
+2. An enumerator `E` for `u` would give `λk. E k (λt y. t b₀ y)` for `b`. Every left output becomes `b₀`, and all right outputs retain their payloads. This introduces only allowed repetitions and misses no class.
+
+Finally, a numeral system has the [enumerator `λk.k S d₀`](Submission/EnumerationWithoutDelta.lean) by successor iteration. Thus δ gives storage by Step 2 and a predecessor in the supplied order by Step 3. Conversely, given-order adequacy gives storage and hence δ. No reindexing is used.
+
 ## Proof and verification
 
-[Challenge.lean](Challenge.lean) · [Assembly](Submission/Classification.lean) · [Research notes](notes/research.md)
+[Amended challenge](Challenge.lean) · [Complete assembly](Submission/CompleteClassification.lean) · [Research notes](notes/research.md)
 
-On 2026-12-14 UTC the pinned judge **ACCEPTED** `sb_classification`. Statement comparison, the permitted-axiom check (`propext`, `Quot.sound`, `Classical.choice`), the Lean default kernel and NanoDa all passed. From the repository root:
+The [original theorem](../shared/Proofs/Tronci/Submission/Classification.lean) did not include the last two clauses. Its joint pin `d29da68a017f674521c3fe02d0d864174558d33bb227cf8fc9b5fd58d5694b89` with `sb_separable_without_storage` and its standalone pin `c8b3d31940963bd20c8fcd5e74911965b692b5ebeb7a1c0edac76a65bccb8210` are **superseded**.
+
+On 2026-12-14 UTC the pinned judge **ACCEPTED** the amended `sb_classification`, including both profile clauses. Statement comparison, the permitted-axiom check (`propext`, `Quot.sound`, `Classical.choice`), the Lean default kernel and NanoDa all passed. To reproduce from the repository root:
 
 ```sh
 ws=targets/open-type-theory/sb_classification
 bash targets/lean.sh "$ws"
-bash targets/judge.sh --expect c8b3d31940963bd20c8fcd5e74911965b692b5ebeb7a1c0edac76a65bccb8210 "$ws"
+bash targets/judge.sh --expect 8a81ad4d29dbdfaef8724712443ac0abc8e3df74fefce60537bfd512f4787ed9 "$ws"
 ```
