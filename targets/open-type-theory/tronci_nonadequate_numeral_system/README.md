@@ -26,7 +26,7 @@ Z = λd.d T                Z d₀ =β T,  Z dₙ₊₁ =β F
 S = λd.⟨F, λx.(d F)⟩     S dₙ =β ⟨F, λx.pₙ⟩ = dₙ₊₁
 ```
 
-**A correction to §3.** The English text puts `pₙ₊₁` in `dₙ₊₁`; the French summary puts `pₙ` there. We follow the English indexing. The printed successor `λd.⟨F, λx.d⟩` wraps the entire pair: even at zero it gives `λx.d₀` instead of `λx.p₀` in the second component. The [Lean proof of `successor`](Submission.lean#L46) verifies the corrected projection `d F` for every index.
+**A correction to §3.** The English text puts `pₙ₊₁` in `dₙ₊₁`; the French summary puts `pₙ` there. We follow the English indexing. The printed successor `λd.⟨F, λx.d⟩` wraps the entire pair: even at zero it gives `λx.d₀` instead of `λx.p₀` in the second component. The [Lean proof of `successor`](Submission/NonadequateNumeralSystem.lean#L46) verifies the corrected projection `d F` for every index.
 
 ## 2. Rule out a predecessor
 
@@ -43,7 +43,7 @@ By [weak-head factorization](Submission/Standard.lean#L103), the first equation 
 - It returns `x` without consulting `z`. Then `C[p₂]` also returns `x`, contradicting the second equation.
 - It reaches `z` with some fixed number `k` of arguments. Substitute `pₖ₊₂`. It discards all `k` arguments, even if they contain `z`, and leaves `p₂`. But the second equation requires `y`. The closed abstraction `p₂` and the free variable `y` are distinct β-normal forms, so they cannot be β-convertible.
 
-This proves [`no_test`](Submission/Nour.lean#L93), which [`not_adequate`](Submission.lean#L65) applies to the proposed predecessor.
+This proves [`no_test`](Submission/Nour.lean#L93), which [`not_adequate`](Submission/NonadequateNumeralSystem.lean#L65) applies to the proposed predecessor.
 
 **Nour has three cases; we have two.** It is the same argument, arranged differently. Nour uses the same test, but he runs it with the payload left unknown (his `ν`, our `z`) and asks which variable ends up at the head of the result:
 

@@ -11,7 +11,7 @@ theorem sb_quotation_implies_separable :
 
 ## 1. Encode syntax injectively in the naturals
 
-[The tree code](Submission.lean#L91) separates constructors by their residue modulo three:
+[The tree code](Submission/QuotationImpliesSeparable.lean#L91) separates constructors by their residue modulo three:
 
 ```text
 code(var i)   = 3i
@@ -20,15 +20,15 @@ code(app s t) = 3 pair(code(s), code(t)) + 2
 pair(a,b)     = 2ᵃ (2b+1).
 ```
 
-[Pairing is injective](Submission.lean#L80): cancel common factors of two, and unequal exponents would equate an odd number with an even one. After the exponents agree, cancellation recovers the odd part. A structural induction then proves injectivity of `code`.
+[Pairing is injective](Submission/QuotationImpliesSeparable.lean#L80): cancel common factors of two, and unequal exponents would equate an odd number with an even one. After the exponents agree, cancellation recovers the odd part. A structural induction then proves injectivity of `code`.
 
 ## 2. Fold the quoted tree with Church-arithmetic handlers
 
-[Church addition and doubling](Submission.lean#L128) implement the tag arithmetic. [The pairing handler](Submission.lean#L235) starts at `2b+1` and uses the Church numeral for `a` to double it `a` times. The three closed handlers implement the variable, abstraction and application equations. [The fold theorem](Submission.lean#L373) reduces applying a syntax code to the three handlers to a simultaneous substitution in its body, then structural induction gives the base-first Church numeral for `code(t)`.
+[Church addition and doubling](Submission/QuotationImpliesSeparable.lean#L128) implement the tag arithmetic. [The pairing handler](Submission/QuotationImpliesSeparable.lean#L235) starts at `2b+1` and uses the Church numeral for `a` to double it `a` times. The three closed handlers implement the variable, abstraction and application equations. [The fold theorem](Submission/QuotationImpliesSeparable.lean#L373) reduces applying a syntax code to the three handlers to a simultaneous substitution in its body, then structural induction gives the base-first Church numeral for `code(t)`.
 
 ## 3. Run the fold on the quoter’s output
 
-[The separator](Submission.lean#L412) consists of `Q`, the three handlers and `flipArgs`, which converts the fold result to the paper’s step-first numeral. Thus `D dₙ =β c (code(dₙ))`. The labels are injective by the tree-code theorem and distinctness of the family. No program converting the supplied indices into terms is used.
+[The separator](Submission/QuotationImpliesSeparable.lean#L412) consists of `Q`, the three handlers and `flipArgs`, which converts the fold result to the paper’s step-first numeral. Thus `D dₙ =β c (code(dₙ))`. The labels are injective by the tree-code theorem and distinctness of the family. No program converting the supplied indices into terms is used.
 
 ## Proof and verification
 

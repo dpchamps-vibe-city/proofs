@@ -13,20 +13,8 @@ def eta (t : Term) : Term := lam (t.rename Nat.succ ⬝ var 0)
 theorem eta_inst (s u : Term) : (s.rename Nat.succ ⬝ var 0).inst u = s ⬝ u :=
   congrArg (· ⬝ u) (inst_shift s u)
 
-theorem sh_ren (t : Term) (ρ : Nat → Nat) :
-    (t.rename Nat.succ).rename (upRen ρ) = (t.rename ρ).rename Nat.succ := by
-  rw [rename_rename, rename_rename]; rfl
-
-theorem sh_sub (t : Term) (σ : Nat → Term) :
-    (t.rename Nat.succ).subst (up σ) = (t.subst σ).rename Nat.succ := by
-  rw [subst_rename, rename_subst]; rfl
-
 theorem eta_ren (t : Term) (ρ : Nat → Nat) : (eta t).rename ρ = eta (t.rename ρ) := by
   simp only [eta, rename, sh_ren]; rfl
-
-theorem tag_ren (t : Term) (i : Nat) (ρ : Nat → Nat) :
-    (tag t i).rename ρ = tag (t.rename ρ) (ρ i) := by
-  simp only [tag, rename, sh_ren]
 
 /-- Delete marked η-expansions, keeping the rest of the syntax exactly.
 The `hide` clause accounts for the intermediate step after consuming one

@@ -9,6 +9,7 @@ workspaces=(
   tronci_storage_iff_quotation
   tronci_adequacy_implies_storage
   tronci_nonadequate_numeral_system
+  tronci_krivine_of_proper
   tronci_krivine_storage_implies_adequacy
   sb_storage_equivalences
   sb_quotation_implies_separable
@@ -20,6 +21,8 @@ workspaces=(
   sb_delta_without_storage
   sb_delta_implies_separable_unconditional
   sb_delta_without_separation
+  sb_storage_without_enumeration
+  sb_enumeration_without_delta
 )
 
 case "$#:${1:-}" in

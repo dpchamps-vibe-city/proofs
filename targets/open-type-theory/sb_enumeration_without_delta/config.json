@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["sb_enumeration_without_delta"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

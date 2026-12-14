@@ -1,4 +1,5 @@
-import Support.Tronci
+import Submission.QueryTag
+import Submission.HeadStack
 
 /-! Pull back a successful run through a simultaneous substitution. A storage
 computation over any family of templates with varying outputs must make a
@@ -6,8 +7,6 @@ uniform, bounded first query to one of the holes. -/
 
 namespace Tronci.Queries
 open Term Relation
-
-def apps (t : Term) (l : List Term) : Term := l.foldl app t
 
 theorem apps_subst (t : Term) (l : List Term) (σ : Nat → Term) :
     (apps t l).subst σ = apps (t.subst σ) (l.map (Term.subst σ)) := by
@@ -25,38 +24,6 @@ theorem classify (t : Term) :
     · exact .inl ⟨i,l ++ [a], by rw [apps, apps, List.foldl_append]; rfl⟩
     · exact .inr (.inr ⟨_, .root u a⟩)
     · exact .inr (.inr ⟨_, .app a h⟩)
-
-theorem rigid (i : Nat) (l : List Term) : ∀ u, ¬HeadStep (apps (var i) l) u := by
-  suffices ∀ t, (∀ a, t ≠ lam a) → (∀ u, ¬SpineStep t u) →
-      ∀ u, ¬HeadStep (apps t l) u by
-    exact this (var i) (by intro _ e; cases e) (by intro u h; cases h)
-  induction l with
-  | nil =>
-    intro t h e u s
-    cases s with
-    | spine k => exact e _ k
-    | lam => exact h _ rfl
-  | cons a l ih =>
-    intro t h e
-    apply ih (t ⬝ a) (by intro _ e; cases e)
-    intro u k
-    cases k with
-    | root => exact h _ rfl
-    | app _ k => exact e _ k
-
-theorem no_lam {a b : Term} {i : Nat} : ¬HeadRed (lam a) (var i ⬝ b) := by
-  intro h
-  have remains : ∀ t, HeadRed (lam a) t → ∃ u, t = lam u := by
-    intro t ht
-    induction ht with
-    | refl => exact ⟨a,rfl⟩
-    | tail _ s ih =>
-      obtain ⟨u,rfl⟩ := ih
-      cases s with
-      | spine e => cases e
-      | lam => exact ⟨_,rfl⟩
-  obtain ⟨_,e⟩ := remains _ h
-  contradiction
 
 /-- If filling the holes leads to an answer, the unfilled program reaches a
 variable with a finite stack, without taking a step under a lambda. -/
@@ -119,13 +86,6 @@ def Runs (t : Term) (p : Nat → Nat → Term) (τ : Nat → Term) : Prop :=
 theorem Runs.after {s t : Term} {p : Nat → Nat → Term} {τ : Nat → Term}
     (h : Runs s p τ) (e : HeadRed s t) : Runs t p τ :=
   fun n σ k => cancel (e.subst (fill σ)) (h n σ k)
-
-def tag (t : Term) (i : Nat) := lam (t.rename Nat.succ) ⬝ var i
-
-theorem tag_conv (t : Term) (i : Nat) : Conv (tag t i) t := by
-  unfold tag
-  have h := (Beta.root (t.rename Nat.succ) (var i)).conv
-  rwa [inst_shift] at h
 
 theorem Runs.stop {l : List Term} {p : Nat → Nat → Term} {τ : Nat → Term}
     (h : Runs (apps (var 0) l) p τ) (n m : Nat) : τ n = τ m := by

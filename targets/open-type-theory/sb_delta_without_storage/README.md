@@ -47,7 +47,7 @@ Each arrow is one β-step. Replaying the expanded run gives related outputs head
 
 ## 3. Choose the family and compare its tags
 
-[Enumerate all finite terms](Submission.lean#L13) as `O₀,O₁,…`, including every closed operator. At `i` choose a pair missed by `Oᵢ` and call it `dᵢ`. The choice is classical; no program for it is required. If any closed operator stored the family, it would occur at some `i` and store `dᵢ`, contrary to the choice.
+[Enumerate all finite terms](Submission/TermListing.lean) as `O₀,O₁,…`, including every closed operator. At `i` choose a pair missed by `Oᵢ` and call it `dᵢ`. The choice is classical; no program for it is required. If any closed operator stored the family, it would occur at some `i` and store `dᵢ`, contrary to the choice.
 
 For **every** choice, [`dᵢ T =β cᵢ`](Submission/TaggedIdentity.lean#L73). Distinct tags make the family injective. The [same closed discriminator](Submission/TaggedIdentity.lean#L85) works independently of the payloads:
 

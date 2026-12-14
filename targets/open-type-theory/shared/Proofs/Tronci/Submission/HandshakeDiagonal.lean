@@ -1,6 +1,6 @@
 import Submission.Handshake
 import Submission.Delta
-import Mathlib.Tactic.DeriveCountable
+import Submission.TermListing
 
 /-!
 # Diagonalisation: the application graph is necessary too
@@ -11,8 +11,6 @@ both endpoints; the discriminator tests the lock of one against the key of
 the other. Neither the choice of the endpoints nor that of the tag has to
 be programmable. Distinctness follows from the discriminator equations.
 -/
-deriving instance Countable for Tronci.Term
-
 namespace SBHandshake
 open Tronci Tronci.Term StatmanBarendregt SBDelta
 
@@ -173,8 +171,7 @@ private theorem block (bad : ¬ ∃ P, Paints P) (i : Nat) (D : Term) :
 /-- A row for each candidate, not an effective enumeration of the chosen pairs. -/
 theorem diagonal (bad : ¬ ∃ P, Paints P) :
     ∃ d : Nat → Term, IsNormalFamily d ∧ (∃ Δ, IsDiscriminator d Δ) ∧ ¬ Separable d := by
-  let _ : Nonempty Term := ⟨T⟩
-  obtain ⟨program,onto⟩ := exists_surjective_nat Term
+  obtain ⟨program,onto⟩ := Term.exists_listing
   have existsRows (i : Nat) : ∃ r : Bool → Entry i, Block i (program i) (r false) (r true) := by
     obtain ⟨a,b,h⟩ := block bad i (program i)
     exact ⟨fun q => if q then b else a, h⟩

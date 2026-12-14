@@ -1,6 +1,6 @@
 {
   "benchmark": "open-type-theory",
-  "revision": "2026-12-13.7",
+  "revision": "2026-12-14.1",
   "track": "open-problems",
   "workspace_dir": "open-type-theory",
   "problems": [
@@ -30,6 +30,8 @@
     "sb_delta_implies_storage",
     "sb_delta_without_storage",
     "sb_delta_implies_separable_unconditional",
-    "sb_delta_without_separation"
+    "sb_delta_without_separation",
+    "sb_storage_without_enumeration",
+    "sb_enumeration_without_delta"
   ]
 }
