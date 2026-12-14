@@ -23,6 +23,8 @@ workspaces=(
   sb_delta_without_separation
   sb_storage_without_enumeration
   sb_enumeration_without_delta
+  sb_separable_without_storage
+  sb_classification
 )
 
 case "$#:${1:-}" in

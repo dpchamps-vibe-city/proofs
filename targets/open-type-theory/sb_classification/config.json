@@ -1,0 +1,4 @@
+{
+  "theorem_names": ["sb_classification"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
