@@ -18,6 +18,8 @@ workspaces=(
   sb_adequate_implies_separable
   sb_delta_implies_storage
   sb_delta_without_storage
+  sb_delta_implies_separable_unconditional
+  sb_delta_without_separation
 )
 
 case "$#:${1:-}" in
